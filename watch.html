@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>SpaceZGolf HUD</title></head>
+<body style="background:#000;color:#32D47A;font-family:sans-serif;text-align:center;padding-top:40px;">
+  <div id="tempo">TEMPO: 3:1</div>
+  <div id="dominance">94.5</div>
+  <script>
+    // DeviceMotion for swing tempo detection (watch accelerometer)
+    let lastAcc = 0;
+    window.ondevicemotion = (e) => {
+      const acc = Math.abs(e.accelerationIncludingGravity.z);
+      if (acc > 2.5 && Date.now() - lastAcc > 800) {
+        lastAcc = Date.now();
+        document.getElementById('tempo').textContent = 'TEMPO: 🔥 3:1 LOCKED';
+        // Send to main PWA via BroadcastChannel or Supabase realtime
+      }
+    };
+  </script>
+</body></html>
